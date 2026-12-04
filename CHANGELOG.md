@@ -5,6 +5,16 @@ a per-npm-release history.
 
 ## Unreleased
 
+### Accordion and Collapsible close animation (2026-12-04)
+
+Both panels animated open but snapped shut. Once fully open Base UI sets
+`--accordion-panel-height` / `--collapsible-panel-height` to `auto`; the
+panel was `height: 0` unless `[data-open]`, so closing jumped from `auto`
+to 0 in one frame, which cannot transition. The panel now follows the
+variable and only drops to 0 inside `[data-starting-style]` /
+`[data-ending-style]`. New e2e checks sample the panel height while it
+closes and fail on a snap.
+
 ### `TagsInput` (2026-11-20)
 
 Free-form tag entry, closing the last Critical gap in the standard
